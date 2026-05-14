@@ -961,7 +961,8 @@ void BlasComputation<use_eigen>::ComputeBlocking() {
             buffer2, buffer1, buffer3, head_buffer, batch_size, layer,
             policy_embedding_size, policy_head.pol_encoder_head_count,
             attn_body_ ? smolgen_activation_ : ACTIVATION_NONE,
-            attn_body_ ? ffn_activation_ : ACTIVATION_SELU, 1.0f, 1e-6);
+            attn_body_ ? ffn_activation_ : ACTIVATION_SELU, 1.0f, 1e-6,
+            false, encoder_normed_buf);
       }
 
       // Q
